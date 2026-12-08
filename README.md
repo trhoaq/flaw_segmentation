@@ -18,6 +18,8 @@ cd D:\Code\railFlaw-segmentation
 
 Không cần activate môi trường. `setup.ps1` tạo `.venv` và cài thư viện; `requirements-lock.txt` ghi môi trường đã kiểm thử nếu có. Để cài lại chính xác: `.\.venv\Scripts\python.exe -m pip install -r requirements-lock.txt`.
 
+Nếu đã có `best.pt`, có thể chạy trực tiếp theo mục [Đo diện tích vùng lỗi](#đo-diện-tích-vùng-lỗi).
+
 ## Nguồn và chuẩn hóa
 
 | Nguồn | Mặt nạ | Cặp ảnh–mask dự kiến |
@@ -83,24 +85,42 @@ Sửa `configs/train.yaml` hoặc dùng tham số:
 
 ## Đo diện tích vùng lỗi
 
-Dùng checkpoint đã huấn luyện để đếm pixel trong từng mask ở độ phân giải ảnh gốc.
+### 1. Chạy thử với checkpoint có sẵn
+
+Mở PowerShell và chạy lệnh sau để đo diện tích trên một ảnh mẫu. Nếu chưa có checkpoint, tạo tập con và train theo mục [Huấn luyện và đánh giá](#huấn-luyện-và-đánh-giá), rồi dùng đường dẫn `weights/best.pt` của lượt train đó.
 
 ```powershell
+Set-Location D:\Code\railFlaw-segmentation
+$python = '.\.venv\Scripts\python.exe'
 $weights = 'runs/yolo26n_real_1000train_1000val/weights/best.pt'
-.\.venv\Scripts\python.exe predict.py --weights $weights --source D:/path/to/images --area-csv reports/areas.csv
+$source = 'D:/dataset/rail/yolo/NEU_RSDDS_113/images/test/100.bmp'
+& $python predict.py --weights $weights --source $source --area-csv reports/areas.csv
 ```
 
-Trong CSV, `row_type=region` ghi diện tích và độ tin cậy của từng vùng. `row_type=image` ghi tổng diện tích sau khi gộp các mask chồng nhau. Ảnh không phát hiện lỗi có tổng `0`. Cột `area_px2` là diện tích theo pixel vuông.
+Đổi `$source` thành đường dẫn ảnh hoặc thư mục ảnh của bạn. Kết quả đo nằm trong `reports/areas.csv`. Ảnh có mặt nạ dự đoán nằm trong thư mục được in ở dòng `Results saved to` dưới `runs/predict/`.
 
-Để điền cột `area_mm2`, cố định camera vuông góc với mặt ray và chụp một vật chuẩn trên cùng mặt phẳng. Chia chiều dài thật theo mm cho chiều dài tương ứng theo pixel, rồi truyền tỷ lệ bằng `--mm-per-pixel`. Ví dụ, nếu phép đo cho ra `0.12 mm/pixel`, thêm `--mm-per-pixel 0.12`. Diện tích thực bằng `area_px2 × (mm/pixel)²`. Dùng cùng thiết lập camera và độ phân giải khi chụp ảnh cần đo. Với ảnh chụp xiên, hiệu chỉnh phối cảnh về mặt phẳng đo trước khi dùng một tỷ lệ cố định.
+Trong CSV, `row_type=region` ghi diện tích và độ tin cậy của từng vùng. `row_type=image` ghi tổng diện tích sau khi gộp các mask chồng nhau. Ảnh không phát hiện lỗi có tổng `0`. Cột `area_px2` là số pixel của mask ở độ phân giải ảnh gốc.
 
-Lệnh sau đo sai số diện tích trên tập test có mask gốc.
+### 2. Xuất diện tích theo mm²
+
+Cố định camera vuông góc với mặt ray và chụp một vật chuẩn trên cùng mặt phẳng. Chia chiều dài thật theo mm cho chiều dài tương ứng theo pixel. Ví dụ, vật chuẩn dài 30 mm trên ảnh chiếm 250 pixel thì tỷ lệ là `0.12 mm/pixel`. Thay `0.12` bằng tỷ lệ đo được của bạn và chạy trong cùng cửa sổ PowerShell.
 
 ```powershell
-.\.venv\Scripts\python.exe evaluate.py --weights $weights --data D:/dataset/rail/yolo/subsets/real_1000train_1000val/data.yaml --split test --area-csv reports/area_test.csv
+& $python predict.py --weights $weights --source $source --area-csv reports/areas_mm2.csv --mm-per-pixel 0.12
 ```
 
-Lệnh dùng số pixel của mask gốc trong `manifest.csv` và ghi sai số cho từng ảnh. Sai số tuyệt đối trung bình tính trên tất cả ảnh. Sai số phần trăm tuyệt đối trung bình tính trên ảnh có lỗi trong nhãn gốc. Giữ cùng tập dữ liệu, `--conf` và `--imgsz` khi so sánh checkpoint.
+Cột `area_mm2` bằng `area_px2 × (mm/pixel)²`. Nếu chưa hiệu chuẩn, chạy bước 1 để nhận diện tích theo `px²` và để trống cột `area_mm2`. Dùng cùng thiết lập camera và độ phân giải khi chụp ảnh cần đo. Với ảnh chụp xiên, hiệu chỉnh phối cảnh về mặt phẳng đo trước khi dùng một tỷ lệ cố định.
+
+### 3. Đánh giá sai số diện tích
+
+Dùng checkpoint và các biến PowerShell ở bước 1 để đối chiếu diện tích dự đoán với mask gốc trên tập test.
+
+```powershell
+$data = 'D:/dataset/rail/yolo/subsets/real_1000train_1000val/data.yaml'
+& $python evaluate.py --weights $weights --data $data --split test --conf 0.25 --imgsz 640 --area-csv reports/area_test.csv
+```
+
+Lệnh dùng số pixel của mask gốc trong `D:/dataset/rail/yolo/manifest.csv` và ghi sai số cho từng ảnh. Sai số tuyệt đối trung bình tính trên tất cả ảnh. Sai số phần trăm tuyệt đối trung bình tính trên ảnh có lỗi trong nhãn gốc. Để so sánh hai checkpoint, đổi `$weights` và tên CSV đầu ra, rồi chạy lại với cùng `$data`, `--split`, `--conf` và `--imgsz`.
 
 ## Kiểm thử
 
