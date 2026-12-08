@@ -56,6 +56,17 @@ Nhãn YOLO-seg: `0 x1 y1 x2 y2 ...`, tọa độ chuẩn hóa [0,1], tối thi�
 
 ## Huấn luyện và đánh giá
 
+### Thử với 1.000 ảnh train / 1.000 ảnh validation
+
+```powershell
+.\.venv\Scripts\python.exe make_subset.py
+.\.venv\Scripts\python.exe train.py --config configs/train_1000_1000.yaml
+```
+
+`make_subset.py` tạo danh sách riêng tại `D:/dataset/rail/yolo/subsets/real_1000train_1000val`, chỉ dùng ảnh thật, lấy theo nhóm ảnh gốc và phân bổ gần theo tỷ lệ từng nguồn. Giữ validation cũ, bổ sung từ train cũ cho đủ 1.000 ảnh; chọn 1.000 ảnh train từ phần còn lại. Tập test giữ nguyên. Ảnh, nhãn gốc và cấu hình train đầy đủ không bị thay đổi. `selection.csv` lưu tập mới và tập gốc; `report.json` lưu số lượng từng nguồn và kiểm tra rò rỉ.
+
+Phải bắt đầu lượt train mới từ pretrained, không `--resume` checkpoint đã học tập train cũ, vì một phần ảnh đó nay thuộc validation. Lệnh tạo subset không khởi chạy hoặc dừng lượt train đang chạy. Validation 1.000 ảnh sẽ chạy mỗi epoch nên phần đánh giá vẫn có thể tốn thời gian.
+
 Sửa `configs/train.yaml` hoặc dùng tham số:
 
 ```powershell
