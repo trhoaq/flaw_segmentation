@@ -81,6 +81,27 @@ Sửa `configs/train.yaml` hoặc dùng tham số:
 
 `--smoke` chỉ chạy 1 epoch CPU trên 8 ảnh train và 4 ảnh val để kiểm tra kỹ thuật; checkpoint này chưa phải mô hình được huấn luyện đầy đủ. Kết quả thật nằm ở `runs/`, báo cáo môi trường và smoke test ở `reports/`. Chưa có cơ sở so sánh độ chính xác nếu chưa train và đánh giá trên tập test được giữ riêng.
 
+## Đo diện tích vùng lỗi
+
+Dùng checkpoint đã huấn luyện để đếm pixel trong từng mask ở độ phân giải ảnh gốc.
+
+```powershell
+$weights = 'runs/yolo26n_real_1000train_1000val/weights/best.pt'
+.\.venv\Scripts\python.exe predict.py --weights $weights --source D:/path/to/images --area-csv reports/areas.csv
+```
+
+Trong CSV, `row_type=region` ghi diện tích và độ tin cậy của từng vùng. `row_type=image` ghi tổng diện tích sau khi gộp các mask chồng nhau. Ảnh không phát hiện lỗi có tổng `0`. Cột `area_px2` là diện tích theo pixel vuông.
+
+Để điền cột `area_mm2`, cố định camera vuông góc với mặt ray và chụp một vật chuẩn trên cùng mặt phẳng. Chia chiều dài thật theo mm cho chiều dài tương ứng theo pixel, rồi truyền tỷ lệ bằng `--mm-per-pixel`. Ví dụ, nếu phép đo cho ra `0.12 mm/pixel`, thêm `--mm-per-pixel 0.12`. Diện tích thực bằng `area_px2 × (mm/pixel)²`. Dùng cùng thiết lập camera và độ phân giải khi chụp ảnh cần đo. Với ảnh chụp xiên, hiệu chỉnh phối cảnh về mặt phẳng đo trước khi dùng một tỷ lệ cố định.
+
+Lệnh sau đo sai số diện tích trên tập test có mask gốc.
+
+```powershell
+.\.venv\Scripts\python.exe evaluate.py --weights $weights --data D:/dataset/rail/yolo/subsets/real_1000train_1000val/data.yaml --split test --area-csv reports/area_test.csv
+```
+
+Lệnh dùng số pixel của mask gốc trong `manifest.csv` và ghi sai số cho từng ảnh. Sai số tuyệt đối trung bình tính trên tất cả ảnh. Sai số phần trăm tuyệt đối trung bình tính trên ảnh có lỗi trong nhãn gốc. Giữ cùng tập dữ liệu, `--conf` và `--imgsz` khi so sánh checkpoint.
+
 ## Kiểm thử
 
 ```powershell
