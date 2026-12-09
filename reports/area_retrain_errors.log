@@ -1,0 +1,61 @@
+Traceback (most recent call last):
+  File "D:\Code\railFlaw-segmentation\.venv\Lib\site-packages\ultralytics\data\dataset.py", line 292, in _load_or_scan_cache
+    assert cache["hash"] == cache_hash  # identical hash
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\Code\railFlaw-segmentation\train.py", line 6, in <module>
+    main()
+  File "D:\Code\railFlaw-segmentation\src\railflaw_seg\train.py", line 71, in main
+    result = model.train(**cfg)
+             ^^^^^^^^^^^^^^^^^^
+  File "D:\Code\railFlaw-segmentation\.venv\Lib\site-packages\ultralytics\engine\model.py", line 899, in train
+    self.trainer.train()
+  File "D:\Code\railFlaw-segmentation\.venv\Lib\site-packages\ultralytics\engine\trainer.py", line 264, in train
+    self._do_train()
+  File "D:\Code\railFlaw-segmentation\.venv\Lib\site-packages\ultralytics\engine\trainer.py", line 476, in _do_train
+    self._setup_train()
+  File "D:\Code\railFlaw-segmentation\.venv\Lib\site-packages\ultralytics\engine\trainer.py", line 457, in _setup_train
+    self._build_train_pipeline()
+  File "D:\Code\railFlaw-segmentation\.venv\Lib\site-packages\ultralytics\models\yolo\detect\train.py", line 183, in _build_train_pipeline
+    super()._build_train_pipeline()
+  File "D:\Code\railFlaw-segmentation\.venv\Lib\site-packages\ultralytics\engine\trainer.py", line 308, in _build_train_pipeline
+    self.train_loader = self.get_dataloader(
+                        ^^^^^^^^^^^^^^^^^^^^
+  File "D:\Code\railFlaw-segmentation\.venv\Lib\site-packages\ultralytics\models\yolo\detect\train.py", line 90, in get_dataloader
+    dataset = self.build_dataset(dataset_path, mode, batch_size)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Code\railFlaw-segmentation\.venv\Lib\site-packages\ultralytics\models\yolo\detect\train.py", line 74, in build_dataset
+    return build_yolo_dataset(self.args, img_path, batch, self.data, mode=mode, rect=mode == "val", stride=gs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Code\railFlaw-segmentation\.venv\Lib\site-packages\ultralytics\data\build.py", line 289, in build_yolo_dataset
+    return dataset(
+           ^^^^^^^^
+  File "D:\Code\railFlaw-segmentation\.venv\Lib\site-packages\ultralytics\data\dataset.py", line 124, in __init__
+    super().__init__(*args, channels=self.data.get("channels", 3), **kwargs)
+  File "D:\Code\railFlaw-segmentation\.venv\Lib\site-packages\ultralytics\data\base.py", line 165, in __init__
+    self.labels = self.get_labels()
+                  ^^^^^^^^^^^^^^^^^
+  File "D:\Code\railFlaw-segmentation\.venv\Lib\site-packages\ultralytics\data\dataset.py", line 310, in get_labels
+    cache, exists = self._load_or_scan_cache(cache_path, self.get_cache_hash())
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Code\railFlaw-segmentation\.venv\Lib\site-packages\ultralytics\data\dataset.py", line 294, in _load_or_scan_cache
+    cache, exists = self.cache_labels(cache_path), False  # run cache ops
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Code\railFlaw-segmentation\.venv\Lib\site-packages\ultralytics\data\dataset.py", line 170, in cache_labels
+    save_dataset_cache_file(self.prefix, path, x, DATASET_CACHE_VERSION)
+  File "D:\Code\railFlaw-segmentation\.venv\Lib\site-packages\ultralytics\data\utils.py", line 1036, in save_dataset_cache_file
+    path.unlink()  # remove *.cache file if exists
+    ^^^^^^^^^^^^^
+  File "C:\Users\hoang\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1342, in unlink
+    os.unlink(self)
+PermissionError: [WinError 5] Access is denied: 'D:\\dataset\\rail\\yolo\\NEU_RSDDS_113\\labels\\train.cache'
+Traceback (most recent call last):
+  File "D:\Code\railFlaw-segmentation\.cache\run_area_retrain.py", line 25, in <module>
+    subprocess.run([sys.executable, '-u', 'train.py', '--config', str(config_path)], cwd=root, check=True)
+  File "C:\Users\hoang\AppData\Local\Programs\Python\Python312\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['D:\\Code\\railFlaw-segmentation\\.venv\\Scripts\\python.exe', '-u', 'train.py', '--config', 'D:\\Code\\railFlaw-segmentation\\.cache\\train_area768.yaml']' returned non-zero exit status 1.

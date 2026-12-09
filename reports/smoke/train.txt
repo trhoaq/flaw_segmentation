@@ -1,0 +1,8 @@
+D:/dataset/rail/yolo/RSDDs_Type_2/images/train/rail_100.jpg
+D:/dataset/rail/yolo/RSDDs_Type_2/images/train/rail_101.jpg
+D:/dataset/rail/yolo/RSDDs_Type_2/images/train/rail_105.jpg
+D:/dataset/rail/yolo/RSDDs_Type_2/images/train/rail_106.jpg
+D:/dataset/rail/yolo/RSDDs_Type_2/images/train/rail_107.jpg
+D:/dataset/rail/yolo/RSDDs_Type_2/images/train/rail_108.jpg
+D:/dataset/rail/yolo/RSDDs_Type_2/images/train/rail_109.jpg
+D:/dataset/rail/yolo/RSDDs_Type_2/images/train/rail_11.jpg

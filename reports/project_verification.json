@@ -1,0 +1,125 @@
+{
+  "project": "D:\\Code\\railFlaw-segmentation",
+  "normalized_data": "D:\\dataset\\rail\\yolo",
+  "conversion": {
+    "converted_pairs": 11520,
+    "datasets": {
+      "CGAN": {
+        "train": 2427,
+        "test": 260,
+        "val": 313
+      },
+      "NEU_RSDDS_113": {
+        "train": 91,
+        "test": 11,
+        "val": 11
+      },
+      "NRSD_original": {
+        "val": 479,
+        "train": 3110,
+        "test": 512
+      },
+      "NRSD_relabel": {
+        "val": 479,
+        "train": 3110,
+        "test": 512
+      },
+      "RSDDs_Type_1": {
+        "test": 7,
+        "train": 56,
+        "val": 4
+      },
+      "RSDDs_Type_2": {
+        "train": 99,
+        "test": 12,
+        "val": 17
+      },
+      "Rail5k_sample": {
+        "test": 1,
+        "train": 8,
+        "val": 1
+      }
+    },
+    "background_images": 15,
+    "total_polygons": 25049,
+    "minimum_roundtrip_iou": 0.9999169274222579,
+    "mean_roundtrip_iou": 0.9999999891251012,
+    "default_split_counts": {
+      "train": 5783,
+      "val": 511,
+      "test": 542
+    },
+    "class_names": {
+      "0": "rail_surface_defect"
+    },
+    "original_files_modified": false,
+    "rail5k_coarse_masks_in_combined": false
+  },
+  "validation": {
+    "pairs": 11520,
+    "problems": [],
+    "valid": true
+  },
+  "unit_tests_passed": 15,
+  "native_ultralytics_roundtrip_test_iou": 1.0,
+  "smoke_training": {
+    "smoke_test": true,
+    "device": "cpu",
+    "save_dir": "D:\\Code\\railFlaw-segmentation\\runs\\smoke_yolo26n_seg",
+    "best": "D:\\Code\\railFlaw-segmentation\\runs\\smoke_yolo26n_seg\\weights\\best.pt",
+    "last": "D:\\Code\\railFlaw-segmentation\\runs\\smoke_yolo26n_seg\\weights\\last.pt",
+    "metrics": {
+      "metrics/precision(B)": 0.0,
+      "metrics/recall(B)": 0.0,
+      "metrics/mAP50(B)": 0.0,
+      "metrics/mAP50-95(B)": 0.0,
+      "metrics/precision(M)": 0.0,
+      "metrics/recall(M)": 0.0,
+      "metrics/mAP50(M)": 0.0,
+      "metrics/mAP50-95(M)": 0.0,
+      "fitness": 0.0
+    }
+  },
+  "environment": {
+    "project": "D:\\Code\\railFlaw-segmentation",
+    "cuda_available": false,
+    "gpu": null,
+    "torch_cuda_build": null,
+    "versions": {
+      "ultralytics": "8.4.214",
+      "torch": "2.15.0",
+      "torchvision": "0.29.2",
+      "opencv-python": "4.14.0.94",
+      "numpy": "2.5.4",
+      "Pillow": "13.0.0"
+    },
+    "prepared_data": true
+  },
+  "full_100_epoch_training_run": false,
+  "excluded_original_datasets": [
+    {
+      "dataset": "RSD-YOLO",
+      "from": "D:\\dataset\\rail\\RSD-YOLO",
+      "to": "D:\\dataset\\rail_excluded_no_segmentation\\RSD-YOLO",
+      "already_moved": true
+    },
+    {
+      "dataset": "RailDefectDetection_DATEM",
+      "from": "D:\\dataset\\rail\\RailDefectDetection_DATEM",
+      "to": "D:\\dataset\\rail_excluded_no_segmentation\\RailDefectDetection_DATEM",
+      "already_moved": true
+    },
+    {
+      "dataset": "Railway_Track_Surface_Faults",
+      "from": "D:\\dataset\\rail\\Railway_Track_Surface_Faults",
+      "to": "D:\\dataset\\rail_excluded_no_segmentation\\Railway_Track_Surface_Faults",
+      "already_moved": true
+    },
+    {
+      "dataset": "RailEval",
+      "from": "D:\\dataset\\rail\\RailEval",
+      "to": "D:\\dataset\\rail_excluded_no_segmentation\\RailEval",
+      "already_moved": false
+    }
+  ]
+}

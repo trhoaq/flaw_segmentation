@@ -1,0 +1,5 @@
+﻿image_index,image,row_type,region_id,confidence,area_px2,area_mm2
+1,D:\dataset\rail\yolo\NEU_RSDDS_113\images\test\100.bmp,image,,,41565,10391.25
+1,D:\dataset\rail\yolo\NEU_RSDDS_113\images\test\100.bmp,region,1,0.7792812585830688,4070,1017.5
+1,D:\dataset\rail\yolo\NEU_RSDDS_113\images\test\100.bmp,region,2,0.68413907289505,39351,9837.75
+1,D:\dataset\rail\yolo\NEU_RSDDS_113\images\test\100.bmp,region,3,0.3612607717514038,405,101.25

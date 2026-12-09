@@ -1,0 +1,18 @@
+{
+  "smoke_test": false,
+  "device": "cpu",
+  "save_dir": "D:\\Code\\railFlaw-segmentation\\runs\\yolo26n_real_1000train_1000val",
+  "best": "D:\\Code\\railFlaw-segmentation\\runs\\yolo26n_real_1000train_1000val\\weights\\best.pt",
+  "last": "D:\\Code\\railFlaw-segmentation\\runs\\yolo26n_real_1000train_1000val\\weights\\last.pt",
+  "metrics": {
+    "metrics/precision(B)": 0.7678121403555197,
+    "metrics/recall(B)": 0.6782415958625785,
+    "metrics/mAP50(B)": 0.7274975291724152,
+    "metrics/mAP50-95(B)": 0.4261904155411683,
+    "metrics/precision(M)": 0.7027025338854269,
+    "metrics/recall(M)": 0.592168452161064,
+    "metrics/mAP50(M)": 0.6130326105763202,
+    "metrics/mAP50-95(M)": 0.29900982385944747,
+    "fitness": 0.7252002394006158
+  }
+}
